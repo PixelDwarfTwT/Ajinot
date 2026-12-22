@@ -9,3 +9,6 @@ debug.log
 docs/superpowers/
 playwright-report/
 test-results/
+
+.vercel
+.env*
