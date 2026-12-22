@@ -1,0 +1,492 @@
+[
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 1,
+    "path": "fotografi/model/p11-01.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 2,
+    "path": "fotografi/model/p11-02.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 3,
+    "path": "fotografi/model/p11-03.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 4,
+    "path": "fotografi/model/p11-04.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 5,
+    "path": "fotografi/model/p11-05.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 6,
+    "path": "fotografi/model/p11-06.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 7,
+    "path": "fotografi/model/p11-07.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 8,
+    "path": "fotografi/model/p11-08.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 11,
+    "collection": 1,
+    "index": 9,
+    "path": "fotografi/model/p11-09.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 1,
+    "path": "fotografi/model/p12-01.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 2,
+    "path": "fotografi/model/p12-02.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 3,
+    "path": "fotografi/model/p12-03.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 4,
+    "path": "fotografi/model/p12-04.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 5,
+    "path": "fotografi/model/p12-05.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 6,
+    "path": "fotografi/model/p12-06.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 7,
+    "path": "fotografi/model/p12-07.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 8,
+    "path": "fotografi/model/p12-08.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 12,
+    "collection": 1,
+    "index": 9,
+    "path": "fotografi/model/p12-09.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 1,
+    "path": "fotografi/cosplay/p13-01.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 2,
+    "path": "fotografi/cosplay/p13-02.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 3,
+    "path": "fotografi/cosplay/p13-03.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 4,
+    "path": "fotografi/cosplay/p13-04.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 5,
+    "path": "fotografi/cosplay/p13-05.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 6,
+    "path": "fotografi/cosplay/p13-06.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 7,
+    "path": "fotografi/cosplay/p13-07.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 8,
+    "path": "fotografi/cosplay/p13-08.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 13,
+    "collection": 2,
+    "index": 9,
+    "path": "fotografi/cosplay/p13-09.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 1,
+    "path": "fotografi/produk/p14-01.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 2,
+    "path": "fotografi/produk/p14-02.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 3,
+    "path": "fotografi/produk/p14-03.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 4,
+    "path": "fotografi/produk/p14-04.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 5,
+    "path": "fotografi/produk/p14-05.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 6,
+    "path": "fotografi/produk/p14-06.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 7,
+    "path": "fotografi/produk/p14-07.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 8,
+    "path": "fotografi/produk/p14-08.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 14,
+    "collection": 3,
+    "index": 9,
+    "path": "fotografi/produk/p14-09.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 1,
+    "path": "fotografi/wedding/p15-01.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 2,
+    "path": "fotografi/wedding/p15-02.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 3,
+    "path": "fotografi/wedding/p15-03.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 4,
+    "path": "fotografi/wedding/p15-04.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 5,
+    "path": "fotografi/wedding/p15-05.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 6,
+    "path": "fotografi/wedding/p15-06.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 7,
+    "path": "fotografi/wedding/p15-07.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 8,
+    "path": "fotografi/wedding/p15-08.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 15,
+    "collection": 4,
+    "index": 9,
+    "path": "fotografi/wedding/p15-09.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 1,
+    "path": "fotografi/event/p16-01.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 2,
+    "path": "fotografi/event/p16-02.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 3,
+    "path": "fotografi/event/p16-03.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 4,
+    "path": "fotografi/event/p16-04.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 5,
+    "path": "fotografi/event/p16-05.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 6,
+    "path": "fotografi/event/p16-06.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 7,
+    "path": "fotografi/event/p16-07.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 8,
+    "path": "fotografi/event/p16-08.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 16,
+    "collection": 5,
+    "index": 9,
+    "path": "fotografi/event/p16-09.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 1,
+    "path": "fotografi/kendaraan/p17-01.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 2,
+    "path": "fotografi/kendaraan/p17-02.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 3,
+    "path": "fotografi/kendaraan/p17-03.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 4,
+    "path": "fotografi/kendaraan/p17-04.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 5,
+    "path": "fotografi/kendaraan/p17-05.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 6,
+    "path": "fotografi/kendaraan/p17-06.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 7,
+    "path": "fotografi/kendaraan/p17-07.jpg"
+  },
+  {
+    "kind": "photo",
+    "page": 17,
+    "collection": 6,
+    "index": 8,
+    "path": "fotografi/kendaraan/p17-08.jpg"
+  },
+  {
+    "kind": "design",
+    "page": 19,
+    "title": "Nissan Skyline R34",
+    "category": "Automotive Poster",
+    "index": 0,
+    "path": "desain/01-19-1.jpg"
+  },
+  {
+    "kind": "design",
+    "page": 19,
+    "title": "Toyota Corolla Levin / Sprinter Trueno AE86",
+    "category": "Automotive Poster",
+    "index": 1,
+    "path": "desain/02-19-2.jpg"
+  },
+  {
+    "kind": "design",
+    "page": 19,
+    "title": "BMW M3 GTR E46",
+    "category": "Automotive Poster",
+    "index": 2,
+    "path": "desain/03-19-3.jpg"
+  },
+  {
+    "kind": "design",
+    "page": 20,
+    "title": "G.I.F.T. — Grace In Faith Together 2026",
+    "category": "Event & Branding",
+    "index": 0,
+    "path": "desain/04-20-1.jpg"
+  },
+  {
+    "kind": "design",
+    "page": 20,
+    "title": "DEVEMORA — Putra-Putri SMKN 3 Balikpapan",
+    "category": "Event & Branding",
+    "index": 1,
+    "path": "desain/05-20-2.jpg"
+  },
+  {
+    "kind": "design",
+    "page": 21,
+    "title": "Hari Kesaktian Pancasila — 1 Okt 2025",
+    "category": "Social Media",
+    "index": 0,
+    "path": "desain/06-21-1.jpg"
+  },
+  {
+    "kind": "design",
+    "page": 21,
+    "title": "Hari Kesehatan Mental — 10 Okt 2025",
+    "category": "Social Media",
+    "index": 3,
+    "path": "desain/07-21-4.jpg"
+  }
+]

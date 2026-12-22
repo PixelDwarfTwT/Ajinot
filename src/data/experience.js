@@ -1,0 +1,31 @@
+const entry = (id, title, organization, category, startDate, endDate = '', summary = '') => ({
+  id, title, organization, category, startDate, endDate, summary,
+  details: [], tools: [], published: true,
+});
+
+export const experience = [
+  entry('photography-1pointvisual', 'Fotografer 2nd Vendor', '1PointVisual', 'Photography', '2026', '', 'Kolaborasi fotografi sebagai second vendor.'),
+  entry('photography-immers-visual', 'Fotografer 2nd Vendor', 'Immers.Visual', 'Photography', '2026', '', 'Kolaborasi fotografi sebagai second vendor.'),
+  entry('photography-lana-visual', 'Fotografer 2nd Vendor', 'Lana.Visual', 'Photography', '2026', '', 'Kolaborasi fotografi sebagai second vendor.'),
+  entry('photography-malpract-main', 'Fotografer Utama', 'Malpract', 'Photography', '2026', '', 'Fotografer utama untuk Malpract.'),
+  entry('photography-malpract-merch', 'Model Merchandise', 'Malpract', 'Photography', '2026', '', 'Model untuk merchandise Malpract.'),
+  entry('photography-inagurasi', 'Fotografi', 'Inagurasi Sastra Sedesa', 'Photography', '2026', '', 'Dokumentasi fotografi Inagurasi Sastra Sedesa.'),
+  entry('design-inagurasi', 'Ketua', 'Inagurasi Sastra Sedesa', 'Design', '2026', '', 'Memimpin bidang desain untuk Inagurasi Sastra Sedesa.'),
+  entry('organization-inagurasi', 'Ketua Divisi Publikasi & Dokumentasi', 'Inagurasi Sastra Sedesa', 'Organization', '2026', '', 'Memimpin divisi publikasi dan dokumentasi.'),
+  entry('education-unm', 'Mahasiswa DKV', 'Universitas Negeri Malang', 'Education', '2026', 'Sekarang', 'Pendidikan Desain Komunikasi Visual.'),
+  entry('photography-putra-putri-city', 'Fotografi Event', 'Putra Putri Kebudayaan Kota Balikpapan', 'Photography', '2024/2025', '', 'Fotografi event Putra Putri Kebudayaan Kota Balikpapan.'),
+  entry('photography-putra-putri-school', 'Model & Fotografi Event', 'Putra Putri SMK Negeri 3 Balikpapan', 'Photography', '2024 & 2025', '', 'Model dan fotografi event.'),
+  entry('design-pdd-christmas', 'Panitia Seksi PDD', 'Natal SMKN 3 Balikpapan', 'Design', '2025', '', 'Mengerjakan publikasi, dekorasi, dan dokumentasi acara Natal sekolah.'),
+  entry('design-nine-nine', 'Praktik Kerja Lapangan — Desain & Percetakan', "Nine' O Nine", 'Design', '3 bulan', '', 'Praktik kerja lapangan selama tiga bulan di bidang desain dan percetakan.'),
+  entry('organization-malpract', 'Anggota Seksi Dokumentasi', 'Malpract', 'Organization', '2026', '', 'Bertugas pada seksi dokumentasi.'),
+  entry('organization-imortal', 'Ketua Seksi Perlengkapan', 'Ekstrakurikuler Fotografi IMORTAL', 'Organization', '2025', '', 'Memimpin seksi perlengkapan.'),
+  entry('design-duta-kebudayaan', 'Seksi Publikasi', 'Duta Kebudayaan Kota Balikpapan', 'Design', '2024/2025', '', 'Bertugas di seksi publikasi.'),
+  entry('organization-duta-kebudayaan', 'Duta Kebudayaan', 'Kota Balikpapan', 'Organization', '2024', '', 'Menjadi Duta Kebudayaan Kota Balikpapan.'),
+  entry('design-podcast', 'Ketua Podcast', 'SMKN 3 Balikpapan', 'Design', '2024 & 2025', '', 'Memimpin kegiatan podcast sekolah.'),
+  entry('design-osis-tik', 'Seksi TIK OSIS', 'SMKN 3 Balikpapan', 'Design', '2023/2024', '2024/2025', 'Bertugas pada seksi TIK OSIS.'),
+  entry('education-smkn3', 'DKV / Teknik Grafika', 'SMK Negeri 3 Balikpapan', 'Education', '2023', '2026', 'Pendidikan DKV dan Teknik Grafika.'),
+  entry('education-smpk', 'Siswa', 'SMP Katolik Santo Mikail Balikpapan', 'Education', '2020', '2023', 'Pendidikan menengah pertama.'),
+  entry('design-smpk', 'Ekstrakurikuler Desain Grafis', 'SMPK Santo Mikail', 'Design', '2020', '2023', 'Mengikuti ekstrakurikuler desain grafis.'),
+  entry('organization-osis-smkn3', 'Anggota OSIS', 'SMKN 3 Balikpapan', 'Organization', '2023/2024', '2024/2025', 'Anggota OSIS selama dua periode.'),
+  entry('organization-osis-smpk', 'Anggota OSIS', 'SMPK Santo Mikail', 'Organization', '2020/2021', '2021/2022', 'Anggota OSIS selama dua periode.'),
+];

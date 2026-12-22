@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#EDEBE5" opacity=".14"/></pattern></defs>
+  <rect width="800" height="1000" fill="#171715"/><rect width="800" height="1000" fill="url(#dots)"/>
+  <path d="M120 880V120h560v760" fill="#0E0E0C" stroke="#2A2A26" stroke-width="2"/>
+  <circle cx="400" cy="410" r="160" fill="none" stroke="#8E8C85" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M270 810c14-145 88-225 130-225s116 80 130 225" fill="none" stroke="#8E8C85" stroke-opacity=".7" stroke-width="3"/>
+  <circle cx="400" cy="410" r="6" fill="#2B45FF"/><path d="M160 810h480M160 842h480" stroke="#2A2A26"/>
+  <text x="160" y="190" fill="#EDEBE5" font-family="monospace" font-size="19" letter-spacing="2">PORTRAIT / VISUAL PLACEHOLDER</text>
+  <text x="160" y="920" fill="#8E8C85" font-family="monospace" font-size="16" letter-spacing="2">REPLACE WITH OWNER SUPPLIED PHOTO</text>
+</svg>

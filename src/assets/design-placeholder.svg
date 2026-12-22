@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#2A2A26" stroke-width="1"/></pattern></defs>
+  <rect width="1200" height="900" fill="#0E0E0C"/><rect width="1200" height="900" fill="url(#grid)"/>
+  <rect x="230" y="160" width="740" height="580" fill="#171715" stroke="#8E8C85" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M330 610h540M330 570h330" stroke="#EDEBE5" stroke-opacity=".8" stroke-width="6"/><path d="M330 280h360v220H330Z" fill="#2B45FF"/><path d="M740 280h130v220H740Z" fill="#ECEAE4"/>
+  <text x="60" y="92" fill="#EDEBE5" font-family="monospace" font-size="20" letter-spacing="3">DESIGN / PROJECT SLOT</text><text x="60" y="850" fill="#8E8C85" font-family="monospace" font-size="18" letter-spacing="2">OWNER SUPPLIED WORK PENDING</text>
+</svg>

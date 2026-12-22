@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace the example host with the verified production origin before publishing. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/about</loc></url>
+  <url><loc>https://example.com/experience</loc></url>
+  <url><loc>https://example.com/artwork</loc></url>
+  <url><loc>https://example.com/artwork/fotografi</loc></url>
+  <url><loc>https://example.com/artwork/fotografi/1</loc></url>
+  <url><loc>https://example.com/artwork/fotografi/2</loc></url>
+  <url><loc>https://example.com/artwork/fotografi/3</loc></url>
+  <url><loc>https://example.com/artwork/fotografi/4</loc></url>
+  <url><loc>https://example.com/artwork/fotografi/5</loc></url>
+  <url><loc>https://example.com/artwork/fotografi/6</loc></url>
+  <url><loc>https://example.com/artwork/design</loc></url>
+  <url><loc>https://example.com/contact</loc></url>
+</urlset>
