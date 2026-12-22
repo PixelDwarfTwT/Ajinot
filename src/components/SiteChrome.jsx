@@ -72,7 +72,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-top"><Logo /><span className="footer-note">Steven / Ajinot · Photographer & Visual Designer</span></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} AJINOT</span><div className="footer-links"><Link to="/about">About</Link><Link to="/artwork">Artwork</Link><Link to="/contact">Contact</Link><Link to="/admin" className="footer-admin">Admin</Link><a href="#top">Back to top ↑</a></div></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} AJINOT</span><div className="footer-links"><Link to="/about">About</Link><Link to="/artwork">Artwork</Link><Link to="/contact">Contact</Link><a href="#top">Back to top ↑</a></div></div>
       </div>
     </footer>
   );
