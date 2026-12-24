@@ -45,7 +45,6 @@ img { display: block; max-width: 100%; }
 .section-header::before { left: 0; border-left: 1px solid var(--text-soft); }
 .section-header::after { right: 0; border-right: 1px solid var(--text-soft); }
 .section-label { color: var(--text-soft); }
-.section-logo-mark { width: 17px; height: 17px; display: inline-grid; margin-right: 6px; vertical-align: -4px; }
 .section-index { color: var(--text-soft); }
 .route-loading { min-height: 65vh; display: grid; place-items: center; color: var(--text-soft); font-size: 12px; }
 
@@ -93,9 +92,7 @@ img { display: block; max-width: 100%; }
 .opening-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
 .opening-brand .logo-mark { width: 46px; height: 46px; }
 .opening-top-meta { display: flex; align-items: center; gap: 16px; }
-.opening-center { width: min(100%, 1360px); margin: auto; display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 44px; padding: 48px 0; }
-.opening-monogram { width: 88px; color: var(--text); }
-.opening-monogram > .logo-mark { width: 100%; height: 100%; }
+.opening-center { width: min(100%, 1360px); margin: auto; display: grid; grid-template-columns: 1fr; align-items: center; gap: 0; padding: 48px 0; }
 .opening-copy .eyebrow { display: block; margin-bottom: 18px; }
 .opening-copy .type-display { overflow-wrap: anywhere; }
 .opening-tagline { margin-top: 26px; color: var(--text-soft); }
@@ -290,7 +287,6 @@ img { display: block; max-width: 100%; }
   .opening-top-meta .theme-toggle { min-height: 36px; padding-inline: 9px; font-size: 9px; }
   .opening-top .eyebrow { font-size: 8px; }
   .opening-center { display: block; padding: 10px 0 28px; }
-  .opening-monogram { width: 54px; margin-bottom: 28px; }
   .opening-copy .eyebrow { margin-bottom: 14px; }
   .opening-tagline { margin-top: 17px; }
   .opening-actions { margin-top: 22px; align-items: flex-start; flex-direction: column; gap: 10px; }

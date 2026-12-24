@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePortfolio } from '../services/usePortfolio.js';
 import { Button } from '../components/ui/Button.jsx';
-import { Logo, LogoMark } from '../components/ui/Logo.jsx';
+import { Logo } from '../components/ui/Logo.jsx';
 import { ThemeToggle } from '../components/ui/ThemeToggle.jsx';
 import { Seo } from '../components/ui/Seo.jsx';
 
@@ -31,7 +31,6 @@ export default function OpeningPage() {
       <Seo title="Portfolio" description="Portfolio of Steven Ilya Suprayoga — photographer and visual designer." />
       <div className="opening-top"><Logo brand={about.brand || 'AJINOT'} className="opening-brand" suffix="/ PORTFOLIO" /><div className="opening-top-meta"><span className="eyebrow">PERSONAL ARCHIVE · 2026</span><ThemeToggle /></div></div>
       <div className="opening-center">
-        <motion.div className="opening-monogram" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35, ease: 'easeOut' }}><LogoMark /></motion.div>
         <motion.div className="opening-copy" variants={sequence} initial="hidden" animate="show">
           <motion.p className="eyebrow" variants={itemMotion}>VISUAL PRACTICE / PORTFOLIO</motion.p>
           <motion.h1 className="type-display" variants={itemMotion}>{about.name}<span className="accent-dot">.</span></motion.h1>
