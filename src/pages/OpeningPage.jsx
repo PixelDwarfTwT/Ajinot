@@ -3,7 +3,8 @@ import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { usePortfolio } from '../services/usePortfolio.js';
 import { Button } from '../components/ui/Button.jsx';
-import { Monogram } from '../components/ui/Logo.jsx';
+import { Logo, LogoMark } from '../components/ui/Logo.jsx';
+import { ThemeToggle } from '../components/ui/ThemeToggle.jsx';
 import { Seo } from '../components/ui/Seo.jsx';
 
 const nav = [
@@ -28,9 +29,9 @@ export default function OpeningPage() {
   return (
     <main className="opening-page" id="top">
       <Seo title="Portfolio" description="Portfolio of Steven Ilya Suprayoga — photographer and visual designer." />
-      <div className="opening-top"><Link to="/" className="opening-brand" aria-label="AJINOT home"><span className="logo-dot" /><span>{about.brand || 'AJINOT'} / PORTFOLIO</span></Link><span className="eyebrow">PERSONAL ARCHIVE · 2026</span></div>
+      <div className="opening-top"><Logo brand={about.brand || 'AJINOT'} className="opening-brand" suffix="/ PORTFOLIO" /><div className="opening-top-meta"><span className="eyebrow">PERSONAL ARCHIVE · 2026</span><ThemeToggle /></div></div>
       <div className="opening-center">
-        <motion.div className="opening-monogram" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35, ease: 'easeOut' }}><Monogram /></motion.div>
+        <motion.div className="opening-monogram" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35, ease: 'easeOut' }}><LogoMark /></motion.div>
         <motion.div className="opening-copy" variants={sequence} initial="hidden" animate="show">
           <motion.p className="eyebrow" variants={itemMotion}>VISUAL PRACTICE / PORTFOLIO</motion.p>
           <motion.h1 className="type-display" variants={itemMotion}>{about.name}<span className="accent-dot">.</span></motion.h1>

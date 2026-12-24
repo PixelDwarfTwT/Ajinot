@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Logo } from './ui/Logo.jsx';
+import { ThemeToggle } from './ui/ThemeToggle.jsx';
 
 const links = [
   { label: 'About Me', to: '/about' },
@@ -48,6 +49,7 @@ export function Navbar() {
               <NavLink key={link.to} to={link.to} className={({ isActive }) => isActive ? 'active' : ''}>{link.label}</NavLink>
             ))}
           </nav>
+          <ThemeToggle />
           <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
             {open ? <><X size={18} /> Close</> : <><Menu size={18} /> Menu</>}
           </button>

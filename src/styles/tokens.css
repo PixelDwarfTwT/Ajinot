@@ -46,3 +46,17 @@
   --tracking-logo: -.045em;
   color-scheme: dark;
 }
+
+html[data-theme='light'] {
+  --ink: #F3F2ED;
+  --ink-raised: #FFFFFF;
+  --paper: #171715;
+  --surface: #FFFFFF;
+  --line: #DCDAD2;
+  --line-light: #C9C6BD;
+  --text: #191917;
+  --text-soft: #6F6D67;
+  --text-inverse: #F3F2ED;
+  --text-inverse-soft: #83817A;
+  color-scheme: light;
+}
