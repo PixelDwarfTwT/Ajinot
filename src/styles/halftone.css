@@ -202,7 +202,7 @@ body::before {
 .lightbox-figure img { border: 0; border-radius: 8px; }
 .lightbox-figure figcaption { font-family: 'Geist Mono', monospace; }
 .icon-button { border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(23,23,21,.9); }
-.design-modal { overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 17px; }
+.design-modal { overflow-x: hidden; overflow-y: auto; border: 1px solid rgba(255,255,255,.12); border-radius: 17px; }
 .design-modal-image { min-height: 460px; background: #0b0b0a; }
 .design-modal-image > img { object-fit: contain; }
 .design-modal-copy { padding: 64px 35px 35px; }
