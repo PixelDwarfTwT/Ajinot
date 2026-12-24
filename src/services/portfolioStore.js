@@ -122,6 +122,36 @@ function mapDesign(row) {
   };
 }
 
+export function mergeRemotePortfolio(remote, fallback = seedPortfolio) {
+  const fallbackCollections = fallback.photographyCollections || [];
+  const remoteCollections = remote.photographyCollections?.length ? remote.photographyCollections : fallbackCollections;
+  const photographyCollections = remoteCollections.map((collection, index) => {
+    const seedCollection = fallbackCollections.find((item) => String(item.id) === String(collection.id))
+      || fallbackCollections.find((item) => item.index === collection.index)
+      || fallbackCollections[index];
+    const photos = (collection.photos || []).filter((photo) => typeof photo.src === 'string' && photo.src.trim());
+    const resolvedPhotos = photos.length ? photos : (seedCollection?.photos || []);
+    const coverImage = collection.coverImage || resolvedPhotos.find((photo) => photo.id === collection.coverPhotoId)?.src || resolvedPhotos[0]?.src || '';
+    return { ...collection, photos: resolvedPhotos, coverImage };
+  });
+
+  const fallbackDesignItems = fallback.designItems || [];
+  const remoteDesignItems = remote.designItems?.length ? remote.designItems : fallbackDesignItems;
+  const designItems = remoteDesignItems.map((item, index) => {
+    const seedItem = fallbackDesignItems.find((seed) => seed.id === item.id) || fallbackDesignItems[index];
+    const images = (item.images || []).filter((image) => typeof image === 'string' && image.trim());
+    const resolvedImages = images.length ? images : (seedItem?.images || (seedItem?.coverImage ? [seedItem.coverImage] : []));
+    return { ...item, images: resolvedImages, coverImage: item.coverImage || resolvedImages[0] || '' };
+  });
+
+  return {
+    about: remote.about || fallback.about,
+    experience: remote.experience?.length ? remote.experience : (fallback.experience || []),
+    photographyCollections,
+    designItems,
+  };
+}
+
 export async function loadSupabasePortfolio(supabase) {
   const [profileResult, experienceResult, collectionsResult, photosResult, designResult] = await Promise.all([
     supabase.from('profile_settings').select('profile').eq('id', 'owner').maybeSingle(),
@@ -140,7 +170,7 @@ export async function loadSupabasePortfolio(supabase) {
     designItems: (designResult.data || []).map(mapDesign),
   };
   const hasRemoteData = remote.experience.length || remote.photographyCollections.length || remote.designItems.length || profileResult.data;
-  return hasRemoteData ? remote : clone(seedPortfolio);
+  return hasRemoteData ? mergeRemotePortfolio(remote) : clone(seedPortfolio);
 }
 
 async function removeMissingRows(supabase, table, nextRows) {

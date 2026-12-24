@@ -5,13 +5,14 @@ import { createServer } from 'vite';
 const sourceData = (async () => {
   const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'silent' });
   try {
-    const [about, photography, experience, design] = await Promise.all([
+    const [about, photography, experience, design, portfolioStore] = await Promise.all([
       vite.ssrLoadModule('/src/data/about.js'),
       vite.ssrLoadModule('/src/data/photography.js'),
       vite.ssrLoadModule('/src/data/experience.js'),
       vite.ssrLoadModule('/src/data/design.js'),
+      vite.ssrLoadModule('/src/services/portfolioStore.js'),
     ]);
-    return { about: about.about, photographyCollections: photography.photographyCollections, experience: experience.experience, designItems: design.designItems };
+    return { about: about.about, photographyCollections: photography.photographyCollections, experience: experience.experience, designItems: design.designItems, mergeRemotePortfolio: portfolioStore.mergeRemotePortfolio };
   } finally {
     await vite.close();
   }
@@ -34,4 +35,22 @@ test('profile, experience, and design seeds match the AJINOT handoff', async () 
   assert.ok(experience.length > 0);
   assert.deepEqual(new Set(experience.map(({ category }) => category)), new Set(['Photography', 'Design', 'Organization', 'Education']));
   assert.equal(designItems.length, 7);
+});
+
+test('incomplete Supabase media keeps bundled photography and design images visible', async () => {
+  const { photographyCollections, designItems, mergeRemotePortfolio } = await sourceData;
+  const remote = {
+    about: { brand: 'AJINOT Remote' },
+    experience: [],
+    photographyCollections: photographyCollections.map(({ id, index, title }) => ({ id, index, title, photos: [], coverImage: '' })),
+    designItems: [],
+  };
+
+  const portfolio = mergeRemotePortfolio(remote);
+
+  assert.equal(portfolio.about.brand, 'AJINOT Remote');
+  assert.ok(portfolio.photographyCollections.every(({ coverImage, photos }) => coverImage && photos.length));
+  assert.ok(portfolio.designItems.length > 0);
+  assert.ok(portfolio.designItems.every(({ coverImage }) => coverImage));
+  assert.ok(designItems.every(({ coverImage }) => coverImage));
 });
