@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Logo } from './ui/Logo.jsx';
 import { ThemeToggle } from './ui/ThemeToggle.jsx';
 
 const links = [
@@ -38,7 +37,7 @@ export function Navbar() {
     <>
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="header-inner">
-          <Logo />
+          <Link to="/" className="header-wordmark" aria-label="AJINOT home">AJINOT</Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             {links.map((link) => link.artwork ? (
               <details className="nav-dropdown" key={link.to}>
@@ -73,7 +72,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <div className="footer-top"><Logo /><span className="footer-note">Steven / Ajinot · Photographer & Visual Designer</span></div>
+        <div className="footer-top"><span className="footer-note">Steven / Ajinot · Photographer & Visual Designer</span></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} AJINOT</span><div className="footer-links"><Link to="/about">About</Link><Link to="/artwork">Artwork</Link><Link to="/contact">Contact</Link><a href="#top">Back to top ↑</a></div></div>
       </div>
     </footer>
