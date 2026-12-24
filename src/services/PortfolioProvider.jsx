@@ -6,6 +6,7 @@ import {
   hasSupabaseConfig,
   loadSupabasePortfolio,
   readLocalPortfolio,
+  saveSupabaseProfile,
   saveSupabasePortfolio,
   seedSnapshot,
   writeLocalPortfolio,
@@ -65,6 +66,14 @@ export function PortfolioProvider({ children }) {
     setModeError('');
   }, [mode, supabase]);
 
+  const saveProfileSettings = useCallback(async (about) => {
+    const next = { ...portfolio, about };
+    if (mode === 'supabase' && supabase) await saveSupabaseProfile(supabase, about);
+    else await writeLocalPortfolio(next);
+    setPortfolio(next);
+    setModeError('');
+  }, [mode, portfolio, supabase]);
+
   const login = useCallback(async ({ passcode, email, password }) => {
     if (mode === 'supabase' && supabase) {
       const result = await supabase.auth.signInWithPassword({ email, password });
@@ -98,11 +107,12 @@ export function PortfolioProvider({ children }) {
     isAuthenticated: Boolean(session),
     session,
     savePortfolio,
+    saveProfileSettings,
     resetPortfolio,
     login,
     logout,
     supabase,
-  }), [portfolio, loading, mode, modeError, session, savePortfolio, resetPortfolio, login, logout, supabase]);
+  }), [portfolio, loading, mode, modeError, session, savePortfolio, saveProfileSettings, resetPortfolio, login, logout, supabase]);
 
   return <PortfolioContext.Provider value={value}>{children}</PortfolioContext.Provider>;
 }

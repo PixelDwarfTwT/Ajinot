@@ -72,7 +72,7 @@ async function confirmRemoval(title, text) {
 
 export default function AdminPage() {
   const {
-    portfolio, loading, mode, modeError, isAuthenticated, login, logout, savePortfolio, resetPortfolio, supabase,
+    portfolio, loading, mode, modeError, isAuthenticated, login, logout, savePortfolio, saveProfileSettings, resetPortfolio, supabase,
   } = usePortfolio();
   const [draft, setDraft] = useState(portfolio);
   const [profileDraft, setProfileDraft] = useState(portfolio.about);
@@ -165,12 +165,21 @@ export default function AdminPage() {
   const saveProfile = async () => {
     const snapshot = clone(profileDraft);
     const next = { ...portfolio, about: snapshot };
-    const saved = await persist(next, 'Profile changes saved.');
-    if (saved) {
+    setBusy(true);
+    try {
+      await saveProfileSettings(snapshot);
+      setDraft(next);
       setProfileDraft(snapshot);
       setSavedProfile(snapshot);
+      setOrderDirty(false);
+      notify('Profile changes saved.');
+      return true;
+    } catch (error) {
+      notify(error.message || 'Could not save the profile changes.', 'error');
+      return false;
+    } finally {
+      setBusy(false);
     }
-    return saved;
   };
 
   const switchTab = async (nextTab) => {
