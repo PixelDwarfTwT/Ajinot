@@ -51,7 +51,6 @@ img { display: block; max-width: 100%; }
 .site-header { position: fixed; inset: 0 0 auto; z-index: 55; height: 80px; background: transparent; border-bottom: 1px solid transparent; transition: background-color .18s ease, border-color .18s ease; }
 .site-header.is-scrolled { background: var(--ink); border-bottom-color: var(--line); }
 .header-inner { width: min(calc(100% - 2 * var(--gutter)), var(--content-max)); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-.header-wordmark { min-height: 44px; display: inline-flex; align-items: center; font-family: var(--font-display), sans-serif; font-size: var(--size-logo); font-weight: 600; letter-spacing: var(--tracking-logo); }
 .desktop-nav { height: 100%; display: flex; align-items: center; gap: 34px; font-size: 11px; color: var(--text-soft); }
 .desktop-nav > a, .nav-dropdown > summary { height: 100%; display: flex; align-items: center; border: 0; cursor: pointer; list-style: none; position: relative; }
 .nav-dropdown > summary::-webkit-details-marker { display: none; }

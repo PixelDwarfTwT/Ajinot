@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Logo } from './ui/Logo.jsx';
 import { ThemeToggle } from './ui/ThemeToggle.jsx';
 
 const links = [
@@ -37,7 +38,7 @@ export function Navbar() {
     <>
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="header-inner">
-          <Link to="/" className="header-wordmark" aria-label="AJINOT home">AJINOT</Link>
+          <Logo />
           <nav className="desktop-nav" aria-label="Primary navigation">
             {links.map((link) => link.artwork ? (
               <details className="nav-dropdown" key={link.to}>
