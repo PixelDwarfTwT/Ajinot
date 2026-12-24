@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '../components/ui/Seo.jsx';
 import { Logo } from '../components/ui/Logo.jsx';
 import { usePortfolio } from '../services/usePortfolio.js';
+import { jsonEquivalent } from '../services/jsonEquivalent.js';
 import { compressImageFile, seedSnapshot, uploadPortfolioMedia } from '../services/portfolioStore.js';
 
 const tabs = [
@@ -109,7 +110,7 @@ export default function AdminPage() {
   const activeDesign = draft.designItems.find((item) => item.id === designId) || draft.designItems[0];
   const activeExperience = draft.experience.find((item) => item.id === experienceId) || draft.experience[0];
   const visibleExperience = useMemo(() => experienceFilter === 'All' ? draft.experience : draft.experience.filter((item) => item.category === experienceFilter), [draft.experience, experienceFilter]);
-  const profileDirty = JSON.stringify(profileDraft) !== JSON.stringify(portfolio.about);
+  const profileDirty = !jsonEquivalent(profileDraft, portfolio.about);
 
   useEffect(() => {
     if (!profileDirty) return undefined;
@@ -163,6 +164,7 @@ export default function AdminPage() {
     const next = { ...portfolio, about: profileDraft };
     const saved = await persist(next, 'Profile changes saved.');
     if (saved) setProfileDraft(profileDraft);
+    return saved;
   };
 
   const switchTab = async (nextTab) => {
