@@ -76,6 +76,7 @@ export default function AdminPage() {
   } = usePortfolio();
   const [draft, setDraft] = useState(portfolio);
   const [profileDraft, setProfileDraft] = useState(portfolio.about);
+  const [savedProfile, setSavedProfile] = useState(portfolio.about);
   const [tab, setTab] = useState('photography');
   const [message, setMessage] = useState('');
   const [messageKind, setMessageKind] = useState('success');
@@ -104,13 +105,14 @@ export default function AdminPage() {
   useEffect(() => {
     setDraft(portfolio);
     setProfileDraft(portfolio.about);
+    setSavedProfile(portfolio.about);
   }, [portfolio]);
 
   const activeCollection = draft.photographyCollections.find((item) => item.id === collectionId) || draft.photographyCollections[0];
   const activeDesign = draft.designItems.find((item) => item.id === designId) || draft.designItems[0];
   const activeExperience = draft.experience.find((item) => item.id === experienceId) || draft.experience[0];
   const visibleExperience = useMemo(() => experienceFilter === 'All' ? draft.experience : draft.experience.filter((item) => item.category === experienceFilter), [draft.experience, experienceFilter]);
-  const profileDirty = !jsonEquivalent(profileDraft, portfolio.about);
+  const profileDirty = !jsonEquivalent(profileDraft, savedProfile);
 
   useEffect(() => {
     if (!profileDirty) return undefined;
@@ -161,9 +163,13 @@ export default function AdminPage() {
   };
 
   const saveProfile = async () => {
-    const next = { ...portfolio, about: profileDraft };
+    const snapshot = clone(profileDraft);
+    const next = { ...portfolio, about: snapshot };
     const saved = await persist(next, 'Profile changes saved.');
-    if (saved) setProfileDraft(profileDraft);
+    if (saved) {
+      setProfileDraft(snapshot);
+      setSavedProfile(snapshot);
+    }
     return saved;
   };
 
