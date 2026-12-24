@@ -1,8 +1,8 @@
 html[data-theme='light'] body::before {
-  opacity: .13;
+  opacity: .18;
   background-image:
-    radial-gradient(circle, rgba(25, 25, 23, .4) .7px, transparent .9px),
-    linear-gradient(90deg, transparent calc(100% - 1px), rgba(25, 25, 23, .2) calc(100% - 1px));
+    radial-gradient(circle, rgba(25, 25, 23, .52) .8px, transparent 1px),
+    linear-gradient(90deg, transparent calc(100% - 1px), rgba(25, 25, 23, .26) calc(100% - 1px));
 }
 
 html[data-theme='light'] .site-header.is-scrolled {
