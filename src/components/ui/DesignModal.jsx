@@ -6,6 +6,7 @@ export function DesignModal({ item, onClose }) {
   const [imageIndex, setImageIndex] = useState(0);
   const images = item?.images?.length ? item.images : item ? [item.coverImage] : [];
   useEffect(() => {
+    if (!item) return undefined;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (event) => event.key === 'Escape' && onClose();
@@ -14,7 +15,7 @@ export function DesignModal({ item, onClose }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose]);
+  }, [item, onClose]);
 
   return (
     <AnimatePresence>
