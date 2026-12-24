@@ -51,7 +51,6 @@ body::before {
 .section-header { min-height: 30px; padding-bottom: 12px; border-color: rgba(255,255,255,.09); }
 .section-header::before, .section-header::after { display: none; }
 .section-label { color: var(--text-soft); font-size: 11px; letter-spacing: .09em; }
-.section-label span { font-size: 7px; }
 .section-index { font-size: 11px; }
 .route-loading { font-family: 'Geist Mono', monospace; }
 
@@ -84,7 +83,7 @@ body::before {
 .opening-brand .logo-dot { border-radius: 50%; }
 .opening-center { width: min(100%, 920px); align-self: center; padding: 35px 0; grid-template-columns: 108px 1fr; gap: clamp(30px, 5vw, 68px); }
 .opening-monogram { width: 104px; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.12); border-radius: 26px; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012)); box-shadow: 0 18px 55px rgba(43,69,255,.14); }
-.monogram { width: 58px; height: 58px; color: var(--text); }
+.opening-monogram > .logo-mark { width: 96px; height: 96px; }
 .opening-copy .eyebrow { margin-bottom: 17px; }
 .opening-copy .type-display { font-size: clamp(3.6rem, 9vw, 7rem); letter-spacing: -.065em; line-height: .9; }
 .opening-tagline { margin-top: 18px; color: var(--text-soft); }
@@ -370,7 +369,7 @@ body::before {
   .opening-top .eyebrow { font-size: 8px; }
   .opening-center { display: block; padding: 12px 0 26px; }
   .opening-monogram { width: 64px; margin-bottom: 24px; border-radius: 18px; }
-  .monogram { width: 42px; height: 42px; }
+  .opening-monogram > .logo-mark { width: 58px; height: 58px; }
   .opening-copy .eyebrow { margin-bottom: 13px; }
   .opening-copy .type-display { font-size: clamp(3.7rem, 17vw, 5.4rem); }
   .opening-tagline { max-width: 300px; margin-top: 14px; }
