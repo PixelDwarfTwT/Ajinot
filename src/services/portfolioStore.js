@@ -1,4 +1,7 @@
 import { seedPortfolio } from '../data/seed.js';
+import { saveSupabaseProfile } from './supabaseProfileStore.js';
+
+export { saveSupabaseProfile } from './supabaseProfileStore.js';
 
 const DATABASE_NAME = 'ajinot-portfolio';
 const DATABASE_VERSION = 1;
@@ -233,8 +236,7 @@ export async function saveSupabasePortfolio(supabase, portfolio) {
     published: item.published !== false,
     sort_order: index,
   }));
-  const profileWrite = await supabase.from('profile_settings').upsert({ id: 'owner', profile: portfolio.about, updated_at: new Date().toISOString() });
-  if (profileWrite.error) throw profileWrite.error;
+  await saveSupabaseProfile(supabase, portfolio.about);
   const experienceWrite = await supabase.from('experience_items').upsert(experienceRows);
   if (experienceWrite.error) throw experienceWrite.error;
   const collectionWrite = await supabase.from('photography_collections').upsert(collections);
