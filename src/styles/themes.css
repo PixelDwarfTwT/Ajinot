@@ -40,6 +40,7 @@ html[data-theme='light'] .opening-page::before {
   background: radial-gradient(circle, rgba(43, 69, 255, .08), rgba(43, 69, 255, .025) 36%, transparent 70%);
 }
 
+html[data-theme='light'] .opening-monogram,
 html[data-theme='light'] .about-portrait-wrap,
 html[data-theme='light'] .about-quote,
 html[data-theme='light'] .focus-chip,
@@ -67,6 +68,11 @@ html[data-theme='light'] .admin-local-note {
 
 html[data-theme='light'] .metric-card {
   background: linear-gradient(150deg, #fff, #f6f5f1);
+}
+
+html[data-theme='light'] .opening-monogram {
+  background: linear-gradient(145deg, #fff, #f8f7f3);
+  box-shadow: 0 18px 55px rgba(43, 69, 255, .08);
 }
 
 html[data-theme='light'] .timeline-content,
