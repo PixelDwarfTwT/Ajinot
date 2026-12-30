@@ -448,7 +448,7 @@ body::before {
   .lightbox-backdrop { padding: 10px; }
   .lightbox-panel { height: min(100%, 780px); }
   .lightbox-figure { width: calc(100% - 64px); max-width: calc(100% - 64px); }
-  .lightbox-figure img { max-height: calc(100dvh - 88px); }
+  .lightbox-figure img { height: min(75vh, 820px); max-width: min(75vw, calc(100vw - 100px)); max-height: 75dvh; }
   .lightbox-prev { left: 0; }
   .lightbox-next { right: 0; }
   .contact-layout { grid-template-columns: 1fr; gap: 35px; }
