@@ -205,7 +205,7 @@ img { display: block; max-width: 100%; }
 .lightbox-backdrop { position: fixed; inset: 0; z-index: 80; padding: 32px; display: grid; place-items: center; background: rgba(14,14,12,.96); }
 .lightbox-panel { width: min(100%, 1440px); height: min(100%, 900px); position: relative; display: grid; place-items: center; }
 .lightbox-figure { width: calc(100% - 96px); max-width: none; max-height: 100%; margin: 0; display: grid; place-items: center; gap: 12px; }
-.lightbox-figure img { height: min(75vh, 820px); max-width: min(75vw, calc(100vw - 180px)); max-height: 75dvh; width: auto; object-fit: contain; border: 1px solid var(--line); }
+.lightbox-figure img { height: min(85dvh, 920px); max-width: min(85vw, calc(100vw - 180px)); max-height: 85dvh; width: auto; object-fit: contain; border: 1px solid var(--line); }
 .lightbox-figure figcaption { color: var(--text-soft); font-size: 10px; text-align: center; }
 .icon-button { width: 44px; height: 44px; display: grid; place-items: center; color: var(--text); border: 1px solid var(--line); background: var(--ink-raised); cursor: pointer; }
 .icon-button:hover { border-color: var(--text); }
@@ -213,14 +213,14 @@ img { display: block; max-width: 100%; }
 .lightbox-prev, .lightbox-next { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); }
 .lightbox-prev { left: 0; }
 .lightbox-next { right: 0; }
-.design-modal { width: min(100%, 1440px); max-height: calc(100dvh - 64px); overflow-y: auto; position: relative; display: grid; grid-template-columns: 1.25fr .75fr; background: var(--ink-raised); border: 1px solid var(--line); }
-.design-modal-image { min-height: 480px; position: relative; display: grid; place-items: center; background: var(--ink); }
-.design-modal-image > img { width: 100%; height: 100%; max-height: 75dvh; object-fit: contain; }
+.design-modal { width: min(100%, 1440px); height: min(96dvh, 980px); max-height: calc(100dvh - 24px); overflow-y: auto; position: relative; display: flex; flex-direction: column; background: var(--ink-raised); border: 1px solid var(--line); }
+.design-modal-image { height: min(82dvh, 860px); min-height: 0; flex: 1 1 auto; position: relative; display: grid; place-items: center; background: var(--ink); }
+.design-modal-image > img { width: auto; height: 100%; max-width: 85vw; max-height: 82dvh; object-fit: contain; }
 .carousel-controls { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; }
-.design-modal-copy { padding: 70px 40px 40px; align-self: center; }
-.design-modal-copy h2 { margin-top: 15px; }
-.design-modal-copy > p { margin-top: 18px; color: var(--text-soft); }
-.design-modal-copy .type-small { margin-top: 30px; }
+.design-modal-copy { flex: 0 0 auto; padding: 12px clamp(20px, 4vw, 40px) 14px; align-self: stretch; border-top: 1px solid var(--line); }
+.design-modal-copy h2 { margin-top: 6px; }
+.design-modal-copy > p { margin-top: 6px; color: var(--text-soft); }
+.design-modal-copy .type-small { margin-top: 6px; }
 
 .contact-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(45px, 9vw, 140px); padding-bottom: 20px; }
 .contact-form-heading { min-height: 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
@@ -334,13 +334,13 @@ img { display: block; max-width: 100%; }
   .collection-pagination small { font-size: 8px; }
   .design-grid { grid-template-columns: 1fr; }
   .design-modal { grid-template-columns: 1fr; max-height: calc(100dvh - 32px); }
-  .design-modal-image { min-height: 260px; }
-  .design-modal-copy { padding: 30px 22px; }
-  .design-modal-copy h2 { margin-top: 15px; }
+  .design-modal-image { height: min(78dvh, 760px); min-height: 0; }
+  .design-modal-copy { padding: 12px 18px 14px; }
+  .design-modal-copy h2 { margin-top: 6px; }
   .lightbox-backdrop { padding: 12px; }
   .lightbox-panel { height: min(100%, 740px); }
   .lightbox-figure { width: calc(100% - 68px); max-width: calc(100% - 68px); }
-  .lightbox-figure img { height: min(75vh, 820px); max-width: min(75vw, calc(100vw - 100px)); max-height: 75dvh; }
+  .lightbox-figure img { height: min(85dvh, 920px); max-width: min(85vw, calc(100vw - 100px)); max-height: 85dvh; }
   .lightbox-prev { left: 0; }
   .lightbox-next { right: 0; }
   .contact-layout { grid-template-columns: 1fr; gap: 45px; }
