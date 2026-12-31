@@ -214,8 +214,8 @@ img { display: block; max-width: 100%; }
 .lightbox-prev { left: 0; }
 .lightbox-next { right: 0; }
 .design-modal { width: min(100%, 1440px); height: min(96dvh, 980px); max-height: calc(100dvh - 24px); overflow-y: auto; position: relative; display: flex; flex-direction: column; background: var(--ink-raised); border: 1px solid var(--line); }
-.design-modal-image { height: min(82dvh, 860px); min-height: 0; flex: 1 1 auto; position: relative; display: grid; place-items: center; background: var(--ink); }
-.design-modal-image > img { width: auto; height: 100%; max-width: 85vw; max-height: 82dvh; object-fit: contain; }
+.design-modal-image { height: auto; min-height: 0; flex: 1 1 0; overflow: hidden; position: relative; display: grid; place-items: center; background: var(--ink); }
+.design-modal-image > img { width: auto; height: 100%; max-width: 85vw; max-height: 100%; object-fit: contain; }
 .carousel-controls { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; }
 .design-modal-copy { flex: 0 0 auto; padding: 12px clamp(20px, 4vw, 40px) 14px; align-self: stretch; border-top: 1px solid var(--line); }
 .design-modal-copy h2 { margin-top: 6px; }
@@ -334,7 +334,7 @@ img { display: block; max-width: 100%; }
   .collection-pagination small { font-size: 8px; }
   .design-grid { grid-template-columns: 1fr; }
   .design-modal { grid-template-columns: 1fr; max-height: calc(100dvh - 32px); }
-  .design-modal-image { height: min(78dvh, 760px); min-height: 0; }
+  .design-modal-image { height: auto; min-height: 0; flex: 1 1 0; }
   .design-modal-copy { padding: 12px 18px 14px; }
   .design-modal-copy h2 { margin-top: 6px; }
   .lightbox-backdrop { padding: 12px; }

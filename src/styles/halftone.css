@@ -442,7 +442,7 @@ body::before {
   .design-card-info small { font-size: 8px; }
   .design-card-info > svg { width: 14px; flex: 0 0 auto; }
   .design-modal { grid-template-columns: 1fr; max-height: calc(100dvh - 24px); border-radius: 14px; }
-  .design-modal-image { height: min(78dvh, 760px); min-height: 0; }
+  .design-modal-image { height: auto; min-height: 0; flex: 1 1 0; }
   .design-modal-copy { padding: 12px 18px 14px; }
   .design-modal-copy h2 { font-size: 23px; }
   .lightbox-backdrop { padding: 10px; }
