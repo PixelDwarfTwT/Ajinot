@@ -3,7 +3,7 @@ import test from 'node:test';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
-test('Design page and detail dialog remain scrollable on desktop and mobile', async () => {
+test('Design page and image-only preview remain responsive on desktop and mobile', async () => {
   const vite = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
   let browser;
 
@@ -25,26 +25,15 @@ test('Design page and detail dialog remain scrollable on desktop and mobile', as
       await dialog.waitFor();
       const designPopupLayout = await dialog.evaluate((element) => {
         const image = element.querySelector('.design-modal-image');
-        const copy = element.querySelector('.design-modal-copy');
         return {
-          direction: getComputedStyle(element).flexDirection,
+          copyCount: element.querySelectorAll('.design-modal-copy').length,
           imageHeight: image.getBoundingClientRect().height,
-          imageBottom: image.getBoundingClientRect().bottom,
-          copyTop: copy.getBoundingClientRect().top,
+          dialogHeight: element.getBoundingClientRect().height,
           viewportHeight: window.innerHeight,
         };
       });
-      assert.equal(designPopupLayout.direction, 'column', `design details must sit below the image at ${viewport.width}px`);
-      assert.ok(designPopupLayout.copyTop >= designPopupLayout.imageBottom - 1, `design details must appear at the bottom at ${viewport.width}px`);
-      assert.ok(designPopupLayout.imageHeight >= designPopupLayout.viewportHeight * 0.75, `design image must fill most of the viewport at ${viewport.width}px`);
-      const modalOverflowY = await dialog.evaluate((element) => getComputedStyle(element).overflowY);
-      assert.equal(modalOverflowY, 'auto', `the open design dialog must scroll vertically at ${viewport.width}px`);
-      await dialog.locator('.design-modal-copy').evaluate((element) => { element.style.minHeight = '1000px'; });
-      const dialogCanScroll = await dialog.evaluate((element) => {
-        element.scrollTop = element.scrollHeight;
-        return element.scrollTop > 0;
-      });
-      assert.equal(dialogCanScroll, true, `the dialog must allow scrolling long content at ${viewport.width}px`);
+      assert.equal(designPopupLayout.copyCount, 0, `the image preview must not show a description at ${viewport.width}px`);
+      assert.ok(designPopupLayout.imageHeight >= designPopupLayout.dialogHeight * 0.95, `design image must fill the preview at ${viewport.width}px`);
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
       const restoredOverflow = await page.locator('body').evaluate((body) => body.style.overflow);
