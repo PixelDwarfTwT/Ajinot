@@ -1,7 +1,5 @@
 import { seedPortfolio } from '../data/seed.js';
-import { saveSupabaseProfile } from './supabaseProfileStore.js';
-
-export { saveSupabaseProfile } from './supabaseProfileStore.js';
+import { normalizePortfolioMediaRef, resolvePortfolioMediaUrls } from './portfolioMedia.js';
 
 const DATABASE_NAME = 'ajinot-portfolio';
 const DATABASE_VERSION = 1;
@@ -125,31 +123,31 @@ function mapDesign(row) {
   };
 }
 
-export function mergeRemotePortfolio(remote, fallback = seedPortfolio) {
+export function mergeRemotePortfolio(remote, fallback = seedPortfolio, initialized = false) {
   const fallbackCollections = fallback.photographyCollections || [];
-  const remoteCollections = remote.photographyCollections?.length ? remote.photographyCollections : fallbackCollections;
+  const remoteCollections = initialized ? (remote.photographyCollections || []) : (remote.photographyCollections?.length ? remote.photographyCollections : fallbackCollections);
   const photographyCollections = remoteCollections.map((collection, index) => {
     const seedCollection = fallbackCollections.find((item) => String(item.id) === String(collection.id))
       || fallbackCollections.find((item) => item.index === collection.index)
       || fallbackCollections[index];
     const photos = (collection.photos || []).filter((photo) => typeof photo.src === 'string' && photo.src.trim());
-    const resolvedPhotos = photos.length ? photos : (seedCollection?.photos || []);
+    const resolvedPhotos = initialized ? photos : (photos.length ? photos : (seedCollection?.photos || []));
     const coverImage = collection.coverImage || resolvedPhotos.find((photo) => photo.id === collection.coverPhotoId)?.src || resolvedPhotos[0]?.src || '';
     return { ...collection, photos: resolvedPhotos, coverImage };
   });
 
   const fallbackDesignItems = fallback.designItems || [];
-  const remoteDesignItems = remote.designItems?.length ? remote.designItems : fallbackDesignItems;
+  const remoteDesignItems = initialized ? (remote.designItems || []) : (remote.designItems?.length ? remote.designItems : fallbackDesignItems);
   const designItems = remoteDesignItems.map((item, index) => {
     const seedItem = fallbackDesignItems.find((seed) => seed.id === item.id) || fallbackDesignItems[index];
     const images = (item.images || []).filter((image) => typeof image === 'string' && image.trim());
-    const resolvedImages = images.length ? images : (seedItem?.images || (seedItem?.coverImage ? [seedItem.coverImage] : []));
+    const resolvedImages = initialized ? images : (images.length ? images : (seedItem?.images || (seedItem?.coverImage ? [seedItem.coverImage] : [])));
     return { ...item, images: resolvedImages, coverImage: item.coverImage || resolvedImages[0] || '' };
   });
 
   return {
     about: remote.about || fallback.about,
-    experience: remote.experience?.length ? remote.experience : (fallback.experience || []),
+    experience: initialized ? (remote.experience || []) : (remote.experience?.length ? remote.experience : (fallback.experience || [])),
     photographyCollections,
     designItems,
   };
@@ -157,7 +155,7 @@ export function mergeRemotePortfolio(remote, fallback = seedPortfolio) {
 
 export async function loadSupabasePortfolio(supabase) {
   const [profileResult, experienceResult, collectionsResult, photosResult, designResult] = await Promise.all([
-    supabase.from('profile_settings').select('profile').eq('id', 'owner').maybeSingle(),
+    supabase.from('profile_settings').select('profile,updated_at,portfolio_initialized').eq('id', 'owner').maybeSingle(),
     supabase.from('experience_items').select('*').order('sort_order'),
     supabase.from('photography_collections').select('*').order('sort_order'),
     supabase.from('photography_photos').select('*').order('sort_order'),
@@ -173,24 +171,20 @@ export async function loadSupabasePortfolio(supabase) {
     designItems: (designResult.data || []).map(mapDesign),
   };
   const hasRemoteData = remote.experience.length || remote.photographyCollections.length || remote.designItems.length || profileResult.data;
-  return hasRemoteData ? mergeRemotePortfolio(remote) : clone(seedPortfolio);
-}
-
-async function removeMissingRows(supabase, table, nextRows) {
-  const existing = await supabase.from(table).select('id');
-  if (existing.error) throw existing.error;
-  const wanted = new Set(nextRows.map((row) => row.id));
-  const missing = (existing.data || []).map((row) => row.id).filter((id) => !wanted.has(id));
-  if (!missing.length) return;
-  const result = await supabase.from(table).delete().in('id', missing);
-  if (result.error) throw result.error;
+  const initialized = Boolean(profileResult.data?.portfolio_initialized);
+  const portfolio = hasRemoteData ? mergeRemotePortfolio(remote, seedPortfolio, initialized) : clone(seedPortfolio);
+  return resolvePortfolioMediaUrls(supabase, { ...portfolio, _revision: profileResult.data?.updated_at || null });
 }
 
 export async function saveSupabasePortfolio(supabase, portfolio) {
-  const photos = portfolio.photographyCollections.flatMap((collection, collectionIndex) => collection.photos.map((photo, photoIndex) => ({
+  const about = {
+    ...portfolio.about,
+    avatar: normalizePortfolioMediaRef(portfolio.about?.avatar),
+  };
+  const photos = portfolio.photographyCollections.flatMap((collection) => collection.photos.map((photo, photoIndex) => ({
     id: String(photo.id),
     collection_id: String(collection.id),
-    src: photo.src,
+    src: normalizePortfolioMediaRef(photo.src),
     alt: photo.alt || '',
     caption: photo.caption || '',
     camera: photo.camera || '',
@@ -198,7 +192,6 @@ export async function saveSupabasePortfolio(supabase, portfolio) {
     settings: photo.settings || '',
     published: photo.published !== false,
     sort_order: photoIndex,
-    collection_sort_order: collectionIndex,
   })));
   const collections = portfolio.photographyCollections.map((collection, index) => ({
     id: String(collection.id),
@@ -232,23 +225,20 @@ export async function saveSupabasePortfolio(supabase, portfolio) {
     year: item.year || '',
     description: item.description || '',
     tools: item.tools || [],
-    images: item.images?.length ? item.images : item.coverImage ? [item.coverImage] : [],
+    images: (item.images?.length ? item.images : item.coverImage ? [item.coverImage] : []).map(normalizePortfolioMediaRef),
     published: item.published !== false,
     sort_order: index,
   }));
-  await saveSupabaseProfile(supabase, portfolio.about);
-  const experienceWrite = await supabase.from('experience_items').upsert(experienceRows);
-  if (experienceWrite.error) throw experienceWrite.error;
-  const collectionWrite = await supabase.from('photography_collections').upsert(collections);
-  if (collectionWrite.error) throw collectionWrite.error;
-  const photoWrite = await supabase.from('photography_photos').upsert(photos);
-  if (photoWrite.error) throw photoWrite.error;
-  const designWrite = await supabase.from('design_works').upsert(designRows);
-  if (designWrite.error) throw designWrite.error;
-  await removeMissingRows(supabase, 'experience_items', experienceRows);
-  await removeMissingRows(supabase, 'photography_photos', photos);
-  await removeMissingRows(supabase, 'photography_collections', collections);
-  await removeMissingRows(supabase, 'design_works', designRows);
+  const result = await supabase.rpc('save_portfolio_snapshot', {
+    p_expected_updated_at: portfolio._revision || null,
+    p_about: about,
+    p_experience: experienceRows,
+    p_collections: collections,
+    p_photos: photos,
+    p_designs: designRows,
+  });
+  if (result.error) throw result.error;
+  return result.data;
 }
 
 export async function uploadPortfolioMedia(supabase, file, folder = 'media') {
@@ -257,8 +247,9 @@ export async function uploadPortfolioMedia(supabase, file, folder = 'media') {
   const filename = `${folder}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
   const upload = await supabase.storage.from('portfolio-media').upload(filename, compressed, { upsert: false, contentType: compressed.type });
   if (upload.error) throw upload.error;
-  const { data } = supabase.storage.from('portfolio-media').getPublicUrl(filename);
-  return data.publicUrl;
+  const preview = await supabase.storage.from('portfolio-media').createSignedUrl(filename, 60 * 60 * 24);
+  if (preview.error) throw preview.error;
+  return preview.data.signedUrl;
 }
 
 export async function compressImageFile(file, maxEdge = 2000) {

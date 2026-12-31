@@ -3,10 +3,12 @@ import { Button } from '../components/ui/Button.jsx';
 import { SectionHeader } from '../components/ui/SectionHeader.jsx';
 import { Seo } from '../components/ui/Seo.jsx';
 import { usePortfolio } from '../services/usePortfolio.js';
+import { safeHttpsUrl } from '../services/safeUrls.js';
 
 export default function AboutPage() {
   const { portfolio } = usePortfolio();
   const { about, photographyCollections, designItems, experience } = portfolio;
+  const cvUrl = safeHttpsUrl(about.cvUrl);
   const metrics = [
     { icon: Timer, value: about.yearsActive || '—', label: 'Years active' },
     { icon: Camera, value: String(photographyCollections.filter((item) => item.published !== false).length).padStart(2, '0'), label: 'Photo collections' },
@@ -28,7 +30,7 @@ export default function AboutPage() {
             <p className="type-body about-bio">{about.bio}</p>
             {about.quote && <blockquote className="about-quote"><span aria-hidden="true">“</span><p className="type-body">{about.quote}</p></blockquote>}
             <div className="focus-block"><span className="eyebrow">FOCUS AREAS</span><div className="chip-list">{(about.highlights || []).map((tag) => <span className="focus-chip" key={tag}>{tag}</span>)}</div></div>
-            <div className="about-actions"><Button to="/artwork">Explore Artwork <ArrowUpRight size={15} /></Button><Button to="/experience" variant="ghost">View Experience <ArrowUpRight size={15} /></Button>{about.cvUrl && <a className="text-link" href={about.cvUrl} target="_blank" rel="noopener noreferrer">Download CV <ArrowUpRight size={15} /></a>}</div>
+            <div className="about-actions"><Button to="/artwork">Explore Artwork <ArrowUpRight size={15} /></Button><Button to="/experience" variant="ghost">View Experience <ArrowUpRight size={15} /></Button>{cvUrl && <a className="text-link" href={cvUrl} target="_blank" rel="noopener noreferrer">Download CV <ArrowUpRight size={15} /></a>}</div>
           </div>
         </div>
       </section>

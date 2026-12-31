@@ -12,7 +12,7 @@ const sourceData = (async () => {
       vite.ssrLoadModule('/src/data/design.js'),
       vite.ssrLoadModule('/src/services/portfolioStore.js'),
     ]);
-    return { about: about.about, photographyCollections: photography.photographyCollections, experience: experience.experience, designItems: design.designItems, mergeRemotePortfolio: portfolioStore.mergeRemotePortfolio };
+    return { about: about.about, photographyCollections: photography.photographyCollections, experience: experience.experience, designItems: design.designItems, mergeRemotePortfolio: portfolioStore.mergeRemotePortfolio, saveSupabasePortfolio: portfolioStore.saveSupabasePortfolio };
   } finally {
     await vite.close();
   }
@@ -53,4 +53,51 @@ test('incomplete Supabase media keeps bundled photography and design images visi
   assert.ok(portfolio.designItems.length > 0);
   assert.ok(portfolio.designItems.every(({ coverImage }) => coverImage));
   assert.ok(designItems.every(({ coverImage }) => coverImage));
+});
+
+test('an initialized remote portfolio preserves intentionally empty collections and media', async () => {
+  const { mergeRemotePortfolio } = await sourceData;
+  const portfolio = mergeRemotePortfolio({
+    about: { brand: 'AJINOT Remote' },
+    experience: [],
+    photographyCollections: [{ id: 'empty-collection', title: 'Removed media', photos: [], coverImage: '' }],
+    designItems: [{ id: 'empty-design', title: 'Removed images', images: [], coverImage: '' }],
+  }, undefined, true);
+
+  assert.deepEqual(portfolio.experience, []);
+  assert.deepEqual(portfolio.photographyCollections[0].photos, []);
+  assert.equal(portfolio.photographyCollections[0].coverImage, '');
+  assert.deepEqual(portfolio.designItems[0].images, []);
+  assert.equal(portfolio.designItems[0].coverImage, '');
+});
+
+test('portfolio save normalizes media and sends a revision-checked snapshot RPC', async () => {
+  const { saveSupabasePortfolio } = await sourceData;
+  const writes = [];
+  const supabase = {
+    async rpc(name, payload) {
+      writes.push({ name, payload });
+      return { data: '2026-12-31T00:00:00.000Z', error: null };
+    },
+  };
+
+  await saveSupabasePortfolio(supabase, {
+    about: {},
+    experience: [],
+    photographyCollections: [{
+      id: 'collection-1',
+      index: '01',
+      title: 'Test collection',
+      photos: [{ id: 'photo-1', src: 'https://project.supabase.co/storage/v1/object/public/portfolio-media/photos/photo.webp' }],
+    }],
+    designItems: [],
+    _revision: '2026-12-30T00:00:00.000Z',
+  });
+
+  assert.equal(writes[0].name, 'save_portfolio_snapshot');
+  assert.equal(writes[0].payload.p_expected_updated_at, '2026-12-30T00:00:00.000Z');
+  assert.deepEqual(writes[0].payload.p_photos.map(({ id, collection_id }) => ({ id, collection_id })), [
+    { id: 'photo-1', collection_id: 'collection-1' },
+  ]);
+  assert.equal(writes[0].payload.p_photos[0].src, 'storage://portfolio-media/photos/photo.webp');
 });

@@ -28,7 +28,6 @@ export default async function handler(request, response) {
         fetch(url, {
           headers: {
             apikey: publishableKey,
-            Authorization: `Bearer ${publishableKey}`,
           },
           cache: 'no-store',
         }),

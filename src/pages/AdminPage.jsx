@@ -7,6 +7,9 @@ import { Logo } from '../components/ui/Logo.jsx';
 import { usePortfolio } from '../services/usePortfolio.js';
 import { jsonEquivalent } from '../services/jsonEquivalent.js';
 import { compressImageFile, seedSnapshot, uploadPortfolioMedia } from '../services/portfolioStore.js';
+import { validatePortfolioBackup } from '../services/portfolioBackup.js';
+import { normalizePortfolioMediaRefs } from '../services/portfolioMedia.js';
+import { safeHttpsUrl } from '../services/safeUrls.js';
 
 const tabs = [
   { id: 'photography', number: '01', label: 'Photography', icon: Camera },
@@ -164,6 +167,14 @@ export default function AdminPage() {
 
   const saveProfile = async () => {
     const snapshot = clone(profileDraft);
+    const unsafeCv = snapshot.cvUrl?.trim() && !safeHttpsUrl(snapshot.cvUrl);
+    const unsafeSocial = (snapshot.socials || []).some((social) => social.url?.trim() && !safeHttpsUrl(social.url));
+    if (unsafeCv || unsafeSocial) {
+      notify('Use a valid HTTPS URL for the CV and social links.', 'error');
+      return false;
+    }
+    snapshot.cvUrl = safeHttpsUrl(snapshot.cvUrl);
+    snapshot.socials = (snapshot.socials || []).map((social) => ({ ...social, url: safeHttpsUrl(social.url) }));
     const next = { ...portfolio, about: snapshot };
     setBusy(true);
     try {
@@ -217,7 +228,8 @@ export default function AdminPage() {
   };
 
   const exportBackup = () => {
-    const blob = new Blob([JSON.stringify({ app: 'AJINOT Portfolio', version: 1, exportedAt: new Date().toISOString(), portfolio }, null, 2)], { type: 'application/json' });
+    const backupPortfolio = normalizePortfolioMediaRefs(portfolio);
+    const blob = new Blob([JSON.stringify({ app: 'AJINOT Portfolio', version: 1, exportedAt: new Date().toISOString(), portfolio: backupPortfolio }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -231,10 +243,7 @@ export default function AdminPage() {
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
-      const imported = parsed.portfolio || parsed;
-      if (!imported.about || !Array.isArray(imported.experience) || !Array.isArray(imported.photographyCollections) || !Array.isArray(imported.designItems)) {
-        throw new Error('This file does not contain a valid AJINOT portfolio backup.');
-      }
+      const imported = validatePortfolioBackup(parsed);
       if (await persist(imported, 'Backup restored.')) setProfileDraft(imported.about);
     } catch (error) {
       notify(error.message || 'Could not read this backup.', 'error');

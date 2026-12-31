@@ -6,6 +6,7 @@ import { PageIntro } from '../components/PageIntro.jsx';
 import { SubmitButton } from '../components/ui/Button.jsx';
 import { Seo } from '../components/ui/Seo.jsx';
 import { usePortfolio } from '../services/usePortfolio.js';
+import { safeHttpsUrl } from '../services/safeUrls.js';
 
 const blankForm = { name: '', email: '', message: '' };
 const swalClasses = {
@@ -17,7 +18,7 @@ const swalClasses = {
 
 export default function ContactPage() {
   const { portfolio } = usePortfolio();
-  const socials = portfolio.about.socials || [];
+  const socials = (portfolio.about.socials || []).map((social) => ({ ...social, url: safeHttpsUrl(social.url) })).filter((social) => social.url);
   const [values, setValues] = useState(blankForm);
   const [errors, setErrors] = useState({});
   const [submitState, setSubmitState] = useState('default');

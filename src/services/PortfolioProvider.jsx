@@ -6,7 +6,6 @@ import {
   hasSupabaseConfig,
   loadSupabasePortfolio,
   readLocalPortfolio,
-  saveSupabaseProfile,
   saveSupabasePortfolio,
   seedSnapshot,
   writeLocalPortfolio,
@@ -33,10 +32,12 @@ export function PortfolioProvider({ children }) {
           setSupabase(remoteClient);
           const auth = remoteClient.auth.onAuthStateChange((_event, nextSession) => setSession(nextSession));
           subscription = auth.data.subscription;
-          const [data, sessionResult] = await Promise.all([loadSupabasePortfolio(remoteClient), remoteClient.auth.getSession()]);
+          const sessionResult = await remoteClient.auth.getSession();
+          if (sessionResult.error) throw sessionResult.error;
+          if (active) setSession(sessionResult.data.session);
+          const data = await loadSupabasePortfolio(remoteClient);
           if (active) {
             setPortfolio(data);
-            setSession(sessionResult.data.session);
           }
         } else {
           let data = await readLocalPortfolio();
@@ -60,24 +61,27 @@ export function PortfolioProvider({ children }) {
   }, [mode]);
 
   const savePortfolio = useCallback(async (next) => {
-    if (mode === 'supabase' && supabase) await saveSupabasePortfolio(supabase, next);
-    else await writeLocalPortfolio(next);
-    setPortfolio(next);
+    const snapshot = { ...next, _revision: portfolio._revision || null };
+    if (mode === 'supabase' && supabase) {
+      snapshot._revision = await saveSupabasePortfolio(supabase, snapshot);
+    } else {
+      await writeLocalPortfolio(snapshot);
+    }
+    setPortfolio(snapshot);
     setModeError('');
-  }, [mode, supabase]);
+    return snapshot;
+  }, [mode, portfolio._revision, supabase]);
 
   const saveProfileSettings = useCallback(async (about) => {
-    const next = { ...portfolio, about };
-    if (mode === 'supabase' && supabase) await saveSupabaseProfile(supabase, about);
-    else await writeLocalPortfolio(next);
-    setPortfolio(next);
-    setModeError('');
-  }, [mode, portfolio, supabase]);
+    return savePortfolio({ ...portfolio, about });
+  }, [portfolio, savePortfolio]);
 
   const login = useCallback(async ({ passcode, email, password }) => {
     if (mode === 'supabase' && supabase) {
       const result = await supabase.auth.signInWithPassword({ email, password });
       if (result.error) throw result.error;
+      const data = await loadSupabasePortfolio(supabase);
+      setPortfolio(data);
       setSession(result.data.session);
       return;
     }
@@ -88,7 +92,11 @@ export function PortfolioProvider({ children }) {
   }, [mode, supabase]);
 
   const logout = useCallback(async () => {
-    if (mode === 'supabase' && supabase) await supabase.auth.signOut();
+    if (mode === 'supabase' && supabase) {
+      await supabase.auth.signOut();
+      setSession(null);
+      setPortfolio(await loadSupabasePortfolio(supabase));
+    }
     sessionStorage.removeItem(LOCAL_SESSION_KEY);
     setSession(null);
   }, [mode, supabase]);
