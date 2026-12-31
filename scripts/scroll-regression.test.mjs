@@ -20,39 +20,46 @@ test('Design page and image-only preview remain responsive on desktop and mobile
 
       const bodyOverflow = await page.locator('body').evaluate((body) => body.style.overflow);
       assert.notEqual(bodyOverflow, 'hidden', `the closed design dialog must not lock scrolling at ${viewport.width}px`);
-      await page.locator('.design-card').first().click();
-      const dialog = page.getByRole('dialog');
-      await dialog.waitFor();
-      const designPopupLayout = await dialog.evaluate((element) => {
-        const image = element.querySelector('.design-modal-image');
-        const artwork = image.querySelector('img');
-        const frameBounds = image.getBoundingClientRect();
-        const artworkBounds = artwork.getBoundingClientRect();
-        return {
-          copyCount: element.querySelectorAll('.design-modal-copy').length,
-          imageHeight: image.getBoundingClientRect().height,
-          dialogHeight: element.getBoundingClientRect().height,
-          frameTop: frameBounds.top,
-          frameBottom: frameBounds.bottom,
-          artworkTop: artworkBounds.top,
-          artworkBottom: artworkBounds.bottom,
-          objectFit: getComputedStyle(artwork).objectFit,
-        };
-      });
-      assert.equal(designPopupLayout.copyCount, 0, `the image preview must not show a description at ${viewport.width}px`);
-      assert.ok(designPopupLayout.imageHeight >= designPopupLayout.dialogHeight * 0.95, `design image must fill the preview at ${viewport.width}px`);
-      assert.equal(designPopupLayout.objectFit, 'contain', `the complete artwork must fit without cropping at ${viewport.width}px`);
-      assert.ok(designPopupLayout.artworkTop >= designPopupLayout.frameTop - 1, `the top of the artwork must remain visible at ${viewport.width}px`);
-      assert.ok(designPopupLayout.artworkBottom <= designPopupLayout.frameBottom + 1, `the bottom of the artwork must remain visible at ${viewport.width}px`);
-      await page.keyboard.press('Escape');
-      await dialog.waitFor({ state: 'hidden' });
+      const designCards = page.locator('.design-card');
+      const designCardCount = await designCards.count();
+      for (let index = 0; index < designCardCount; index += 1) {
+        await designCards.nth(index).click();
+        const dialog = page.getByRole('dialog');
+        await dialog.waitFor();
+        const artwork = dialog.locator('.design-modal-image img');
+        await artwork.evaluate((image) => image.decode());
+        const designPopupLayout = await dialog.evaluate((element) => {
+          const image = element.querySelector('.design-modal-image');
+          const artwork = image.querySelector('img');
+          const frameBounds = image.getBoundingClientRect();
+          const artworkBounds = artwork.getBoundingClientRect();
+          return {
+            copyCount: element.querySelectorAll('.design-modal-copy').length,
+            imageHeight: image.getBoundingClientRect().height,
+            dialogHeight: element.getBoundingClientRect().height,
+            frameTop: frameBounds.top,
+            frameBottom: frameBounds.bottom,
+            frameLeft: frameBounds.left,
+            frameRight: frameBounds.right,
+            artworkTop: artworkBounds.top,
+            artworkBottom: artworkBounds.bottom,
+            artworkLeft: artworkBounds.left,
+            artworkRight: artworkBounds.right,
+            objectFit: getComputedStyle(artwork).objectFit,
+          };
+        });
+        assert.equal(designPopupLayout.copyCount, 0, `design image ${index + 1} must not show a description at ${viewport.width}px`);
+        assert.ok(designPopupLayout.imageHeight >= designPopupLayout.dialogHeight * 0.95, `design image ${index + 1} must fill the preview at ${viewport.width}px`);
+        assert.equal(designPopupLayout.objectFit, 'contain', `design image ${index + 1} must fit without cropping at ${viewport.width}px`);
+        assert.ok(designPopupLayout.artworkTop >= designPopupLayout.frameTop - 1, `design image ${index + 1} top must remain visible at ${viewport.width}px`);
+        assert.ok(designPopupLayout.artworkBottom <= designPopupLayout.frameBottom + 1, `design image ${index + 1} bottom must remain visible at ${viewport.width}px`);
+        assert.ok(designPopupLayout.artworkLeft >= designPopupLayout.frameLeft - 1, `design image ${index + 1} left edge must remain visible at ${viewport.width}px`);
+        assert.ok(designPopupLayout.artworkRight <= designPopupLayout.frameRight + 1, `design image ${index + 1} right edge must remain visible at ${viewport.width}px`);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+      }
       const restoredOverflow = await page.locator('body').evaluate((body) => body.style.overflow);
       assert.notEqual(restoredOverflow, 'hidden', `closing the dialog must restore document scrolling at ${viewport.width}px`);
-
-      const designImage = page.locator('.design-card img').first();
-      await designImage.scrollIntoViewIfNeeded();
-      const designImageLoaded = await designImage.evaluate((image) => image.decode().then(() => true).catch(() => false));
-      assert.equal(designImageLoaded, true, `the first design image must load at ${viewport.width}px`);
 
       await page.goto(`http://127.0.0.1:${address.port}/artwork/fotografi`);
       await page.locator('.collection-card').first().waitFor();
