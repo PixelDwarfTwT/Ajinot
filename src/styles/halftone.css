@@ -440,7 +440,6 @@ body::before {
   .design-card-info small { font-size: 8px; }
   .design-card-info > svg { width: 14px; flex: 0 0 auto; }
   .design-modal { grid-template-columns: 1fr; max-height: calc(100dvh - 24px); border-radius: 14px; }
-  .design-modal-image { height: auto; min-height: 0; flex: 1 1 0; }
   .lightbox-backdrop { padding: 10px; }
   .lightbox-panel { height: min(100%, 780px); }
   .lightbox-figure { width: calc(100% - 64px); max-width: calc(100% - 64px); }

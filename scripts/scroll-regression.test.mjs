@@ -11,7 +11,7 @@ test('Design page and image-only preview remain responsive on desktop and mobile
     await vite.listen();
     const address = vite.httpServer.address();
     browser = await chromium.launch({ headless: true });
-    for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    for (const viewport of [{ width: 1920, height: 971 }, { width: 1280, height: 800 }, { width: 390, height: 844 }]) {
       const page = await browser.newPage({ viewport });
       const pageErrors = [];
       page.on('pageerror', (error) => pageErrors.push(error.message));
@@ -25,15 +25,25 @@ test('Design page and image-only preview remain responsive on desktop and mobile
       await dialog.waitFor();
       const designPopupLayout = await dialog.evaluate((element) => {
         const image = element.querySelector('.design-modal-image');
+        const artwork = image.querySelector('img');
+        const frameBounds = image.getBoundingClientRect();
+        const artworkBounds = artwork.getBoundingClientRect();
         return {
           copyCount: element.querySelectorAll('.design-modal-copy').length,
           imageHeight: image.getBoundingClientRect().height,
           dialogHeight: element.getBoundingClientRect().height,
-          viewportHeight: window.innerHeight,
+          frameTop: frameBounds.top,
+          frameBottom: frameBounds.bottom,
+          artworkTop: artworkBounds.top,
+          artworkBottom: artworkBounds.bottom,
+          objectFit: getComputedStyle(artwork).objectFit,
         };
       });
       assert.equal(designPopupLayout.copyCount, 0, `the image preview must not show a description at ${viewport.width}px`);
       assert.ok(designPopupLayout.imageHeight >= designPopupLayout.dialogHeight * 0.95, `design image must fill the preview at ${viewport.width}px`);
+      assert.equal(designPopupLayout.objectFit, 'contain', `the complete artwork must fit without cropping at ${viewport.width}px`);
+      assert.ok(designPopupLayout.artworkTop >= designPopupLayout.frameTop - 1, `the top of the artwork must remain visible at ${viewport.width}px`);
+      assert.ok(designPopupLayout.artworkBottom <= designPopupLayout.frameBottom + 1, `the bottom of the artwork must remain visible at ${viewport.width}px`);
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
       const restoredOverflow = await page.locator('body').evaluate((body) => body.style.overflow);
